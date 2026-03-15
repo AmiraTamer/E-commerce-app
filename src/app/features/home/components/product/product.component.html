@@ -1,0 +1,67 @@
+<section class="py-10">
+    <div class="container mx-auto">
+        <div class="flex items-center gap-3 my-8">
+            <div class="h-8 w-1.5 bg-linear-to-b from-emerald-500 to-emerald-700 rounded-full"></div>
+            <h2 class="text-3xl font-bold text-gray-800">Featured <span class="text-emerald-600">Products</span></h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+
+
+            <div id="product-card" class="bg-white border border-gray-200 rounded-lg overflow-hidden ease-in-out duration-300 hover:-translate-y-1.5 hover:shadow-xl" >
+                
+                <div class="relative">
+                    <img class="w-full h-60 object-contain bg-white"
+                        alt="Woman Shawl"
+                        src="/assets/woman-shawl.jpeg">
+
+                    <div class="absolute top-3 left-3">
+                        <span class="bg-red-500 text-white text-sm px-2 py-1 rounded">-33%</span>
+                    </div>
+
+                    <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                        <button class="bg-white h-8 w-8 rounded-full flex items-center justify-center transition shadow-sm text-gray-600 hover:text-red-500"
+                            title="Add to wishlist" tabindex="0">
+                            <i class="fa-regular fa-heart"></i>    
+                        </button>
+                        <button class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </button>
+                        <a class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm"
+                            href="/products/6428cbd5dc1175abc65ca037">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+                    </div>  
+                </div>
+
+                <div class="p-4">
+                    <div class="text-xs text-gray-500 mb-1">Women's Fashion</div>
+
+                    <h3 class="font-medium mb-1 cursor-pointer " title="Woman Shawl">
+                        <a class="line-clamp-2" href="/products/6428cbd5dc1175abc65ca037">Woman Shawl</a>
+                    </h3>
+
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-amber-400 mr-2">
+                            <div class="text-yellow-400">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star-half-stroke"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="text-sm text-gray-500">3.5 (2)</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-bold text-primary">504 EGP</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">749 EGP</span>
+                        </div>
+                        <button class="h-10 w-10 rounded-full flex items-center justify-center transition bg-primary text-white hover:bg-emerald-700 " tabindex="0">
+                        <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
