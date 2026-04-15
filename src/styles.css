@@ -8,6 +8,8 @@
 
 @utility container {
     margin-inline: auto;
+    width: 90%;
+    
 }
 
 @theme {
