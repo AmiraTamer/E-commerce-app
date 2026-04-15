@@ -1,0 +1,123 @@
+<div class="min-h-screen bg-gray-50/50">
+    <div class="bg-linear-to-br from-green-600 via-green-500 to-green-400 text-white">
+        <div class="container mx-auto px-4 py-10 sm:py-14">
+
+            <nav class="flex items-center gap-2 text-sm text-white/70 mb-6 flex-wrap">
+                <a class="hover:text-white transition-colors" routerlink="/">Home</a>
+                <span class="text-white/40">/</span>
+                <!-- <a class="hover:text-white transition-colors" routerlink="/categories">Categories</a>
+                <span class="text-white/40">/</span>
+                <a class="hover:text-white transition-colors" routerlink="/categories/6439d5b90049ad0b52b90048">Men's Fashion</a>
+                <span class="text-white/40">/</span> -->
+                <span class="text-white font-medium">All Products</span>
+            </nav>
+
+            <div class="flex items-center gap-5">
+                <div
+                    class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-xl ring-1 ring-white/30">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">All Products</h1>
+                    <p class="text-white/80 mt-1">Explore our complete product collection</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (ProductsList()) {
+    <div class="container mx-auto px-4 py-8">
+        <div class="mb-6 flex items-center gap-3 flex-wrap">
+            <span class="flex items-center gap-2 text-sm text-gray-600">
+                <i class="fa-solid fa-filter"></i>
+                Active Filters:
+            </span>
+            <!-- <a class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-100 text-green-700 text-sm font-medium hover:bg-green-200 transition-colors"
+                routerlink="/products">
+                <i class="fa-solid fa-layer-group text-xs"></i>
+                Men's Fashion
+                <i class="fa-solid  fa-xmark text-xs"></i>
+            </a> -->
+            <a class="text-sm text-gray-500 hover:text-gray-700 underline" routerlink="/products">Clear all</a>
+        </div>
+        <div class="mb-6 text-sm text-gray-500">Showing {{ProductsList().length}} products</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+            @for (product of ProductsList() ; track $index) {
+
+            <div id="product-card"
+                class="bg-white border border-gray-200 rounded-lg overflow-hidden ease-in-out duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+
+                <div class="relative">
+                    <img class="w-full h-60 object-contain bg-white" [alt]="product.title" [src]="product.imageCover">
+
+                    @if (product.priceAfterDiscount) {
+                    <div class="absolute top-3 left-3">
+                        <span class="bg-red-500 text-white text-sm px-2 py-1 rounded">-{{getDiscount(product)}} %</span>
+                    </div>
+                    }
+
+                    <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                        <button
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center transition shadow-sm text-gray-600 hover:text-red-500"
+                            title="Add to wishlist" tabindex="0">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <button
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </button>
+                        <button [routerLink]="['/details' , product._id , product.slug]"
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    <div class="text-xs text-gray-500 mb-1">{{product.category.name}}</div>
+
+                    <h3 class="font-medium mb-1 cursor-pointer " title="Woman Shawl">
+                        <a class="line-clamp-2" routerLink="/products/6428cbd5dc1175abc65ca037">{{product.title}}</a>
+                    </h3>
+
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-amber-400 mr-2">
+                            <div class="text-yellow-400">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star-half-stroke"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="text-sm text-gray-500">{{product.ratingsAverage}}
+                            ({{product.ratingsQuantity}})</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        @if (product.priceAfterDiscount) {
+                        <div>
+                            <span class="text-lg font-bold text-primary">{{product.priceAfterDiscount}} EGP</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">{{product.price}} EGP</span>
+                        </div>
+                        }@else {
+                        <div>
+                            <span class="text-lg font-bold text-black">{{product.price}} EGP</span>
+                        </div>
+                        }
+                        <button
+                        (click)="addToCart(product._id)"
+                            class="h-10 w-10 rounded-full flex items-center justify-center transition bg-primary text-white hover:bg-green-700 "
+                            tabindex="0">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            }
+
+
+        </div>
+    </div>
+
+    }
+
+</div>

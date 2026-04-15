@@ -1,43 +1,58 @@
 <section class="py-10">
     <div class="container mx-auto">
-        <div class="flex items-center gap-3 my-8">
-            <div class="h-8 w-1.5 bg-linear-to-b from-emerald-500 to-emerald-700 rounded-full"></div>
-            <h2 class="text-3xl font-bold text-gray-800">Featured <span class="text-emerald-600">Products</span></h2>
+        <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-8">
+            <div class="flex items-center gap-3 my-8">
+                <div class="h-8 w-1.5 bg-linear-to-b from-green-500 to-green-700 rounded-full"></div>
+                <h2 class="text-3xl font-bold text-gray-800">Featured <span class="text-green-600">Products</span></h2>
+
+            </div>
+            <div>
+                <a class="text-primary self-end sm:self-auto hover:text-green-700 font-medium flex items-center cursor-pointer"
+                    routerLink="/products">
+                    View All Products
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
 
+            @for (product of productsList() ; track $index) {
 
-            <div id="product-card" class="bg-white border border-gray-200 rounded-lg overflow-hidden ease-in-out duration-300 hover:-translate-y-1.5 hover:shadow-xl" >
-                
+            <div id="product-card"
+                class="bg-white border border-gray-200 rounded-lg overflow-hidden ease-in-out duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+
                 <div class="relative">
-                    <img class="w-full h-60 object-contain bg-white"
-                        alt="Woman Shawl"
-                        src="/assets/woman-shawl.jpeg">
+                    <img class="w-full h-60 object-contain bg-white" [alt]="product.title" [src]="product.imageCover">
 
+                    @if (product.priceAfterDiscount) {
                     <div class="absolute top-3 left-3">
-                        <span class="bg-red-500 text-white text-sm px-2 py-1 rounded">-33%</span>
+                        <span class="bg-red-500 text-white text-sm px-2 py-1 rounded">-{{getDiscount(product)}} %</span>
                     </div>
+                    }
 
                     <div class="absolute top-3 right-3 flex flex-col space-y-2">
-                        <button class="bg-white h-8 w-8 rounded-full flex items-center justify-center transition shadow-sm text-gray-600 hover:text-red-500"
+                        <button
+                        (click)="addToWishlist(product._id)"
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center transition shadow-sm text-gray-600 hover:text-red-500"
                             title="Add to wishlist" tabindex="0">
-                            <i class="fa-regular fa-heart"></i>    
+                            <i class="fa-regular fa-heart"></i>
                         </button>
-                        <button class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm">
+                        <button
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm">
                             <i class="fa-solid fa-arrows-rotate"></i>
                         </button>
-                        <a class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm"
-                            href="/products/6428cbd5dc1175abc65ca037">
+                        <button [routerLink]="['/details' , product._id , product.slug]"
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm">
                             <i class="fa-solid fa-eye"></i>
-                        </a>
-                    </div>  
+                        </button>
+                    </div>
                 </div>
 
                 <div class="p-4">
-                    <div class="text-xs text-gray-500 mb-1">Women's Fashion</div>
+                    <div class="text-xs text-gray-500 mb-1">{{product.category.name}}</div>
 
                     <h3 class="font-medium mb-1 cursor-pointer " title="Woman Shawl">
-                        <a class="line-clamp-2" href="/products/6428cbd5dc1175abc65ca037">Woman Shawl</a>
+                        <a class="line-clamp-2" routerLink="/products/6428cbd5dc1175abc65ca037">{{product.title}}</a>
                     </h3>
 
                     <div class="flex items-center mb-2">
@@ -48,19 +63,31 @@
                                 <i class="fa-regular fa-star"></i>
                             </div>
                         </div>
-                        <span class="text-sm text-gray-500">3.5 (2)</span>
+                        <span class="text-sm text-gray-500">{{product.ratingsAverage}}
+                            ({{product.ratingsQuantity}})</span>
                     </div>
                     <div class="flex items-center justify-between">
+                        @if (product.priceAfterDiscount) {
                         <div>
-                            <span class="text-lg font-bold text-primary">504 EGP</span>
-                            <span class="text-sm text-gray-500 line-through ml-2">749 EGP</span>
+                            <span class="text-lg font-bold text-primary">{{product.priceAfterDiscount}} EGP</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">{{product.price}} EGP</span>
                         </div>
-                        <button class="h-10 w-10 rounded-full flex items-center justify-center transition bg-primary text-white hover:bg-emerald-700 " tabindex="0">
-                        <i class="fa-solid fa-plus"></i>
+                        }@else {
+                        <div>
+                            <span class="text-lg font-bold text-black">{{product.price}} EGP</span>
+                        </div>
+                        }
+                        <button
+                        (click)="addToCart(product._id)"
+                            class="h-10 w-10 rounded-full flex items-center justify-center transition bg-primary text-white hover:bg-green-700 "
+                            tabindex="0">
+                            <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
                 </div>
             </div>
+
+            }
 
         </div>
     </div>

@@ -1,0 +1,151 @@
+@if (loading()) {
+  <p class="text-center py-20 text-gray-500">Loading...</p>
+}
+
+@if (!loading()) {
+
+<div class="min-h-screen bg-gray-50/50">
+
+  <div class="bg-linear-to-r from-green-600 to-green-400 text-white">
+
+    <div class="container mx-auto px-4 py-10">
+
+      <nav class="flex gap-2 text-sm mb-6">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <a routerLink="/categories">Categories</a>
+        <span>/</span>
+        <span class="font-bold">{{ chosenCategory()?.name }}</span>
+      </nav>
+
+
+      <div class="flex items-center gap-5">
+                <div
+                    class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-xl ring-1 ring-white/30">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight"> {{ chosenCategory()?.name }}</h1>
+                    <p class="text-white/80 mt-1">Browse products in this category</p>
+                </div>
+            </div>
+
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-8">
+
+    <div class="mb-6 flex gap-3 items-center flex-wrap">
+
+      <span class="text-gray-600 text-sm">Active Filters:</span>
+
+      <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+        {{ chosenCategory()?.name }}
+      </span>
+
+      <a routerLink="/products" class="text-sm underline text-gray-500">
+        Clear all
+      </a>
+
+    </div>
+
+    <p class="mb-6 text-gray-500">
+      Showing {{ products().length }} products
+    </p>
+
+    @if (products().length > 0) {
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+
+      @for (product of products(); track $index) {
+
+      <div id="product-card"
+                class="bg-white border border-gray-200 rounded-lg overflow-hidden ease-in-out duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+
+                <div class="relative">
+                    <img class="w-full h-60 object-contain bg-white" [alt]="product.title" [src]="product.imageCover">
+
+                    @if (product.priceAfterDiscount) {
+                    <div class="absolute top-3 left-3">
+                        <span class="bg-red-500 text-white text-sm px-2 py-1 rounded">-{{getDiscount(product)}} %</span>
+                    </div>
+                    }
+
+                    <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                        <button
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center transition shadow-sm text-gray-600 hover:text-red-500"
+                            title="Add to wishlist" tabindex="0">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                        <button
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </button>
+                        <button [routerLink]="['/details' , product._id , product.slug]"
+                            class="bg-white h-8 w-8 rounded-full flex items-center justify-center text-gray-600 hover:text-primary shadow-sm">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    <div class="text-xs text-gray-500 mb-1">{{product.category.name}}</div>
+
+                    <h3 class="font-medium mb-1 cursor-pointer " title="Woman Shawl">
+                        <a class="line-clamp-2" routerLink="/products/6428cbd5dc1175abc65ca037">{{product.title}}</a>
+                    </h3>
+
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-amber-400 mr-2">
+                            <div class="text-yellow-400">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star-half-stroke"></i>
+                                <i class="fa-regular fa-star"></i>
+                            </div>
+                        </div>
+                        <span class="text-sm text-gray-500">{{product.ratingsAverage}}
+                            ({{product.ratingsQuantity}})</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        @if (product.priceAfterDiscount) {
+                        <div>
+                            <span class="text-lg font-bold text-primary">{{product.priceAfterDiscount}} EGP</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">{{product.price}} EGP</span>
+                        </div>
+                        }@else {
+                        <div>
+                            <span class="text-lg font-bold text-black">{{product.price}} EGP</span>
+                        </div>
+                        }
+                        <button
+                            class="h-10 w-10 rounded-full flex items-center justify-center transition bg-primary text-white hover:bg-green-700 "
+                            tabindex="0">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+      }
+
+    </div>
+
+    } @else {
+
+    <div class="text-center py-20">
+        <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-5">
+        <i class="fa-solid fa-box-open text-3xl text-gray-400"></i>    
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 mb-2">No Products Found</h3>
+        <p class="text-gray-500 mb-6">No products match your current filters.</p><a
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+            routerLink="/products">View All Products</a>
+    </div>
+
+    }
+
+  </div>
+
+</div>
+
+}
